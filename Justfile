@@ -1,0 +1,24 @@
+ROOT_DIR     := `git rev-parse --show-toplevel`
+PROJECT_NAME := file_name(ROOT_DIR)
+SQL_INIT     := ROOT_DIR / "internal/database/sql/init"
+
+set dotenv-load
+
+down:
+	docker compose down -v
+
+up:
+	docker compose up -d
+	docker compose ps
+
+env:
+  echo "ROOT_DIR: {{ROOT_DIR}}"
+  echo "DB_NAME: $DB_NAME"
+  echo "SQL_INIT: {{SQL_INIT}}"
+
+prune: down
+  docker container prune -f
+  docker volume prune -f
+  docker network prune -f
+psql:
+	docker compose exec postgres psql -U $DB_USER -d $DB_NAME
