@@ -7,17 +7,18 @@ import (
 	"log"
 	"os"
 
+	"github.com/TylerDurham/caisson/internal/auth"
 	"github.com/TylerDurham/caisson/internal/database"
 	"github.com/TylerDurham/caisson/internal/database/store"
 	"github.com/jackc/pgx/v5"
 	"github.com/spf13/cobra"
-	"golang.org/x/crypto/bcrypt"
 	"golang.org/x/term"
 )
 
 // Cmd Flag variable references
 var (
 	fUserCanLogin    bool
+	fUserIsAdmin     bool
 	fUserID          int16
 	fUserDisplayName string
 )
@@ -39,10 +40,12 @@ var addCmd = &cobra.Command{
 	Long: `Add a user with the given email address. You are prompted for the
 password, which is stored only as a bcrypt hash.
 
+Use --admin to let the user manage other users from the web interface.
+
 Example:
-  caisson user add jane@example.com --name "Jane Doe"`,
+  caisson user add jane@example.com --name "Jane Doe" --admin`,
 	Run: func(cmd *cobra.Command, args []string) {
-		emailAddress := args[0]
+		emailAddress := auth.NormalizeEmail(args[0])
 
 		ctx := context.Background()
 
@@ -63,11 +66,10 @@ Example:
 			log.Fatalf("could not get password: %v", err)
 		}
 
-		// Never store the password itself. bcrypt salts the hash and limits
-		// passwords to 72 bytes (longer ones return an error here).
-		hash, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)
+		// Never store the password itself, only its bcrypt hash.
+		hash, err := auth.HashPassword(password)
 		if err != nil {
-			log.Fatalf("could not hash password: %v", err)
+			log.Fatalf("could not use that password: %v", err)
 		}
 
 		q := store.New(pool)
@@ -75,7 +77,8 @@ Example:
 			EmailAddress: emailAddress,
 			Name:         fUserDisplayName,
 			CanLogin:     fUserCanLogin,
-			PasswordHash: string(hash),
+			IsAdmin:      fUserIsAdmin,
+			PasswordHash: hash,
 		})
 
 		if err != nil {
@@ -108,7 +111,7 @@ func promptPassword(prompt string) (string, error) {
 var listCmd = &cobra.Command{
 	Use:   "list",
 	Short: "List all users",
-	Long:  `List every user's ID, name, email address and whether they can sign in.`,
+	Long:  `List every user's ID, name, email address, whether they can sign in and whether they're an administrator.`,
 	Run: func(cmd *cobra.Command, args []string) {
 
 		ctx := context.Background()
@@ -174,6 +177,7 @@ func init() {
 
 	addCmd.Flags().StringVarP(&fUserDisplayName, "name", "n", "", "display name (defaults to the email address)")
 	addCmd.Flags().BoolVarP(&fUserCanLogin, "login", "l", true, "allow the user to sign in (use --login=false to disable)")
+	addCmd.Flags().BoolVar(&fUserIsAdmin, "admin", false, "make the user an administrator")
 
 	removeCmd.Flags().Int16Var(&fUserID, "id", -1, "ID of the user to delete")
 	removeCmd.MarkFlagRequired("id")
