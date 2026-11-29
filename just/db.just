@@ -8,12 +8,13 @@ up:
 	docker compose up -d
 	docker compose ps
 
-# Stop everything (Postgres and the app container) and delete the data volume (wipes local data)
+# Stop everything (Postgres and the app container); keeps your data
 down:
-	docker compose --profile '*' down -v
+	docker compose --profile '*' down
 
 # Rebuild the database from scratch and apply all migrations (wipes local data)
-fresh: down
+fresh:
+	docker compose --profile '*' down -v
 	docker compose up -d --wait
 	go run . migrate up
 
