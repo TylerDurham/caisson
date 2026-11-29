@@ -1,6 +1,5 @@
 ROOT_DIR     := `git rev-parse --show-toplevel`
 PROJECT_NAME := file_name(ROOT_DIR)
-INIT_DB      := ROOT_DIR / "internal/database/scripts/init-db.sh"
 
 set dotenv-load
 
@@ -14,7 +13,6 @@ up:
 env:
   echo "ROOT_DIR: {{ROOT_DIR}}"
   echo "DB_NAME: $DB_NAME"
-  echo "INIT_DB: {{INIT_DB}}"
 
 # Remove caisson's containers, networks and volumes, incl. orphans (wipes local data)
 prune:
