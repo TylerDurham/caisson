@@ -1,0 +1,1036 @@
+{
+  "tables": [
+    {
+      "id": "gJXQ98VJ8TfQQ3vje-9sA",
+      "name": "manufacturer",
+      "x": 468,
+      "y": 912.25,
+      "locked": false,
+      "fields": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": true,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "w0ifcf5CETxaBm17dvLy1",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "5KhgXwlWBuJIFiPQUxDQg",
+          "name": "name",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": true,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "kmGPHOaCaH1ZlSg_sr6qp",
+          "name": "category",
+          "type": "MANUFACTURER_CATEGORY",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": [],
+          "isArray": true
+        },
+        {
+          "id": "xV03eudWrEeGYNXwKbThL",
+          "name": "slug",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "REiXckqxHwgOwnAYf6vJL",
+          "name": "website_url",
+          "type": "TEXT",
+          "default": "",
+          "check": "website_url ~* '^https?://'",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "VlS3gx8OnD5lRi9gS59Pu",
+          "name": "created_on",
+          "type": "TIMESTAMPTZ",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "cKWJA_vJu_XWl6cThf5lP",
+          "name": "modified_on",
+          "type": "TIMESTAMPTZ",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "nUvZcN5EClL1phBDMIuSP",
+          "name": "created_by_id",
+          "type": "SMALLINT",
+          "default": "1",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "aaWjxqkrlfVcw0-NaJO-v",
+          "name": "modified_by_id",
+          "type": "SMALLINT",
+          "default": "1",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#17237a",
+      "collapsed": false,
+      "width": 301
+    },
+    {
+      "id": "wsXI54IrX4BowsBXSYy-J",
+      "name": "ammunition",
+      "x": 69,
+      "y": 517.75,
+      "locked": false,
+      "fields": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": true,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "Mjq5lfV7WCgeDMnw7JLMD"
+        },
+        {
+          "id": "m1qZBMQj13QxFJmJxZj3V",
+          "name": "manufacturer_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "8vu3qJfEo78Xru0ejH-00",
+          "name": "cartridge_id",
+          "type": "INTEGER",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "P8FLGUHaQQWrbLyyni5z0",
+          "name": "created_on",
+          "type": "TIMESTAMPTZ",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "Ld-YGqe42SHi30RgV_qKi",
+          "name": "modified_on",
+          "type": "TIMESTAMPTZ",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "tYr_GZ6xAYxRrZjC9t9y4",
+          "name": "created_by_id",
+          "type": "SMALLINT",
+          "default": "1",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "XTW2dhHDfp9MlG6frUfvf",
+          "name": "modified_by_id",
+          "type": "SMALLINT",
+          "default": "1",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#175e7a",
+      "collapsed": false
+    },
+    {
+      "id": "I_aiZ2dzcnSXkCXoIXvVs",
+      "name": "firearm",
+      "x": 69,
+      "y": 893.75,
+      "locked": false,
+      "fields": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": true,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "lx6igj5VaMGcUJeBew-uI"
+        },
+        {
+          "id": "X8YVzYEYFoynyURibWqr9",
+          "name": "manufacturer_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "u2mhYInuD-n6JGkvkxfAL",
+          "name": "cartridge_id",
+          "type": "INTEGER",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "aJapbZ9b6MwRkDvSVzXA3",
+          "name": "name",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "Ok8FGvkhT6GKRyLVe4vre",
+          "name": "serial_no",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "6TJAIi4zF4yyWQsyouzgI",
+          "name": "date_purchased",
+          "type": "TIMESTAMPTZ",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "ytRMTMIsQ_kWS8CyJSE5W",
+          "name": "created_on",
+          "type": "TIMESTAMPTZ",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "ab7-P6yinMkOz4ase9NRk",
+          "name": "modified_on",
+          "type": "TIMESTAMPTZ",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "kLZE4MvZ-T2KTmiQ7IPWz",
+          "name": "created_by_id",
+          "type": "SMALLINT",
+          "default": "1",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "MWDjokWcw_FE8XLomqmIY",
+          "name": "modified_by_id",
+          "type": "SMALLINT",
+          "default": "1",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#51177a",
+      "collapsed": false
+    },
+    {
+      "id": "MlXo9VocZsmeoLC8ijDwk",
+      "name": "cartridge",
+      "x": 508.5,
+      "y": 189.5,
+      "locked": false,
+      "fields": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": true,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "9Ont3_g81swuC4sRDFu74",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "MW3OHTVL5Ov9wPnNapMJD",
+          "name": "name",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": true,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "EWqAhmE5lIRKzaNG9jo5D",
+          "name": "aliases",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": [],
+          "isArray": true
+        },
+        {
+          "id": "wFesjB8N0mu2cotQFQNnh",
+          "name": "category",
+          "type": "CARTRIDGE_CATEGORY",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "Wmy92ign-s_k6le7sNDZ1",
+          "name": "diameter_in",
+          "type": "NUMERIC",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "The cartridge diameter in inches.",
+          "size": "5,3"
+        },
+        {
+          "id": "5OAmGlsPHAZNM9SzxOdQH",
+          "name": "diameter_mm",
+          "type": "NUMERIC",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "The cartridge diameter in millimeters.",
+          "size": "5,2"
+        },
+        {
+          "id": "UdXlJpETBThylu3lXoAv7",
+          "name": "gauge",
+          "type": "SMALLINT",
+          "default": "",
+          "check": "> 0",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "Category shotgun only. The gauge of the shotgun shell.",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "izoq1aOsgPs-lNfZRGKRB",
+          "name": "shell_length_in",
+          "type": "NUMERIC",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "Category shotgun only. The length of the shotgun shell.",
+          "size": "5,3"
+        },
+        {
+          "id": "t6NHD0VhOmr0lFIM8MXww",
+          "name": "created_on",
+          "type": "TIMESTAMPTZ",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "sEnqmDbWAfN1XHU8MGTIA",
+          "name": "modified_on",
+          "type": "TIMESTAMPTZ",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "vpqZ-jvPCl7uk3fiXEl1u",
+          "name": "created_by_id",
+          "type": "SMALLINT",
+          "default": "1",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "1H-3dZXUI4cJP7uo0iZGu",
+          "name": "modified_by_id",
+          "type": "SMALLINT",
+          "default": "1",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#1e7a17",
+      "collapsed": false
+    },
+    {
+      "id": "JhAgL827i49smTYP3EpB8",
+      "name": "cartridge_compat",
+      "x": 0,
+      "y": 0,
+      "locked": false,
+      "fields": [
+        {
+          "name": "chambered_in_id",
+          "type": "INTEGER",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": true,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "Sq6DRyPXBQ4bDuyuM8cMK",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "O9jAlrBKLZt_ZS7yzPQpK",
+          "name": "compatible_with_id",
+          "type": "INTEGER",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "AP6YBZUoxdjCilKX2v0m9",
+          "name": "created_on",
+          "type": "TIMESTAMPTZ",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "-Lj_p3C3Fhx1nNn3G1TPK",
+          "name": "modified_on",
+          "type": "TIMESTAMPTZ",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "SfklqnjYO-xXyarfanZdU",
+          "name": "created_by_id",
+          "type": "SMALLINT",
+          "default": "1",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "YKN3ULeHcKndQYQwNJGRi",
+          "name": "modified_by_id",
+          "type": "SMALLINT",
+          "default": "1",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#175e7a",
+      "collapsed": false,
+      "width": 358
+    },
+    {
+      "id": "ZbMhBP4QrXnDNJg28d10i",
+      "name": "app_user",
+      "x": 879,
+      "y": 477.75,
+      "locked": false,
+      "fields": [
+        {
+          "name": "id",
+          "type": "SMALLINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": true,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "cMLbQNO2TiCY4SH6r87_i",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "glVKa38G5jj7h1O5QRB-B",
+          "name": "name",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "D_W2qItYhJKviEa0Ntl8o",
+          "name": "email_address",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": true,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "gh3v-Dbmi74s86B1PxwfM",
+          "name": "password_hash",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 255
+        },
+        {
+          "id": "2NuDxqyzrFNXEFcrSnVNM",
+          "name": "can_login",
+          "type": "BOOLEAN",
+          "default": "false",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#7a7517",
+      "collapsed": false
+    }
+  ],
+  "relationships": [
+    {
+      "startTableId": "I_aiZ2dzcnSXkCXoIXvVs",
+      "startFieldId": "X8YVzYEYFoynyURibWqr9",
+      "endTableId": "gJXQ98VJ8TfQQ3vje-9sA",
+      "endFieldId": "w0ifcf5CETxaBm17dvLy1",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "X8YVzYEYFoynyURibWqr9",
+          "endFieldId": "w0ifcf5CETxaBm17dvLy1"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "name": "fk_firearm_manufacturer_id_manufacturer",
+      "color": "#808080",
+      "id": "4aNp2bmHOSNJRGqrtDZGE"
+    },
+    {
+      "startTableId": "wsXI54IrX4BowsBXSYy-J",
+      "startFieldId": "m1qZBMQj13QxFJmJxZj3V",
+      "endTableId": "gJXQ98VJ8TfQQ3vje-9sA",
+      "endFieldId": "w0ifcf5CETxaBm17dvLy1",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "m1qZBMQj13QxFJmJxZj3V",
+          "endFieldId": "w0ifcf5CETxaBm17dvLy1"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "name": "fk_ammunition_manufacturer_id_manufacturer",
+      "color": "#808080",
+      "id": "cdzD9p1g4PdqkafII-OUI"
+    },
+    {
+      "startTableId": "gJXQ98VJ8TfQQ3vje-9sA",
+      "startFieldId": "nUvZcN5EClL1phBDMIuSP",
+      "endTableId": "ZbMhBP4QrXnDNJg28d10i",
+      "endFieldId": "cMLbQNO2TiCY4SH6r87_i",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "nUvZcN5EClL1phBDMIuSP",
+          "endFieldId": "cMLbQNO2TiCY4SH6r87_i"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "name": "fk_manufacturer_created_by_id_app_user",
+      "color": "#808080",
+      "id": "NBn04zQ5ICGzg7IQ9WBOO"
+    },
+    {
+      "startTableId": "gJXQ98VJ8TfQQ3vje-9sA",
+      "startFieldId": "aaWjxqkrlfVcw0-NaJO-v",
+      "endTableId": "ZbMhBP4QrXnDNJg28d10i",
+      "endFieldId": "cMLbQNO2TiCY4SH6r87_i",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "aaWjxqkrlfVcw0-NaJO-v",
+          "endFieldId": "cMLbQNO2TiCY4SH6r87_i"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "name": "fk_manufacturer_modified_by_id_app_user",
+      "color": "#808080",
+      "id": "rOoiBHK71jNuc9Sx_4_FQ"
+    },
+    {
+      "startTableId": "MlXo9VocZsmeoLC8ijDwk",
+      "startFieldId": "vpqZ-jvPCl7uk3fiXEl1u",
+      "endTableId": "ZbMhBP4QrXnDNJg28d10i",
+      "endFieldId": "cMLbQNO2TiCY4SH6r87_i",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "vpqZ-jvPCl7uk3fiXEl1u",
+          "endFieldId": "cMLbQNO2TiCY4SH6r87_i"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "name": "fk_cartridge_created_by_id_app_user",
+      "color": "#808080",
+      "id": "lDKUOsdVmJNTG_v_axAMO"
+    },
+    {
+      "startTableId": "MlXo9VocZsmeoLC8ijDwk",
+      "startFieldId": "1H-3dZXUI4cJP7uo0iZGu",
+      "endTableId": "ZbMhBP4QrXnDNJg28d10i",
+      "endFieldId": "cMLbQNO2TiCY4SH6r87_i",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "1H-3dZXUI4cJP7uo0iZGu",
+          "endFieldId": "cMLbQNO2TiCY4SH6r87_i"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "name": "fk_cartridge_modified_by_id_app_user",
+      "color": "#808080",
+      "id": "PjG6kO2nVqn81rrDKeOCG"
+    },
+    {
+      "startTableId": "wsXI54IrX4BowsBXSYy-J",
+      "startFieldId": "tYr_GZ6xAYxRrZjC9t9y4",
+      "endTableId": "ZbMhBP4QrXnDNJg28d10i",
+      "endFieldId": "cMLbQNO2TiCY4SH6r87_i",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "tYr_GZ6xAYxRrZjC9t9y4",
+          "endFieldId": "cMLbQNO2TiCY4SH6r87_i"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "name": "fk_ammunition_created_by_id_app_user",
+      "color": "#808080",
+      "id": "Pud04MkvMZmNel2xOv1P1"
+    },
+    {
+      "startTableId": "wsXI54IrX4BowsBXSYy-J",
+      "startFieldId": "XTW2dhHDfp9MlG6frUfvf",
+      "endTableId": "ZbMhBP4QrXnDNJg28d10i",
+      "endFieldId": "cMLbQNO2TiCY4SH6r87_i",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "XTW2dhHDfp9MlG6frUfvf",
+          "endFieldId": "cMLbQNO2TiCY4SH6r87_i"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "name": "fk_ammunition_modified_by_id_app_user",
+      "color": "#808080",
+      "id": "aDHO1iRoq-TaXs_WeGcXr"
+    },
+    {
+      "startTableId": "JhAgL827i49smTYP3EpB8",
+      "startFieldId": "SfklqnjYO-xXyarfanZdU",
+      "endTableId": "ZbMhBP4QrXnDNJg28d10i",
+      "endFieldId": "cMLbQNO2TiCY4SH6r87_i",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "SfklqnjYO-xXyarfanZdU",
+          "endFieldId": "cMLbQNO2TiCY4SH6r87_i"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "name": "fk_cartridge_compat_created_by_id_app_user",
+      "color": "#808080",
+      "id": "FS7o-FuotPhQuHvwK9Nuh"
+    },
+    {
+      "startTableId": "JhAgL827i49smTYP3EpB8",
+      "startFieldId": "YKN3ULeHcKndQYQwNJGRi",
+      "endTableId": "ZbMhBP4QrXnDNJg28d10i",
+      "endFieldId": "cMLbQNO2TiCY4SH6r87_i",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "YKN3ULeHcKndQYQwNJGRi",
+          "endFieldId": "cMLbQNO2TiCY4SH6r87_i"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "name": "fk_cartridge_compat_modified_by_id_app_user",
+      "color": "#808080",
+      "id": "2WJSUfLMfibrl0I9UT7K8"
+    },
+    {
+      "startTableId": "JhAgL827i49smTYP3EpB8",
+      "startFieldId": "Sq6DRyPXBQ4bDuyuM8cMK",
+      "endTableId": "MlXo9VocZsmeoLC8ijDwk",
+      "endFieldId": "9Ont3_g81swuC4sRDFu74",
+      "cardinality": "one_to_one",
+      "fields": [
+        {
+          "startFieldId": "Sq6DRyPXBQ4bDuyuM8cMK",
+          "endFieldId": "9Ont3_g81swuC4sRDFu74"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "name": "fk_cartridge_compat_chambered_in_id_cartridge",
+      "color": "#808080",
+      "id": "i1UdpNyu0wBEtRYXpXB4P"
+    },
+    {
+      "startTableId": "JhAgL827i49smTYP3EpB8",
+      "startFieldId": "O9jAlrBKLZt_ZS7yzPQpK",
+      "endTableId": "MlXo9VocZsmeoLC8ijDwk",
+      "endFieldId": "9Ont3_g81swuC4sRDFu74",
+      "cardinality": "one_to_one",
+      "fields": [
+        {
+          "startFieldId": "O9jAlrBKLZt_ZS7yzPQpK",
+          "endFieldId": "9Ont3_g81swuC4sRDFu74"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "name": "fk_cartridge_compat_compatible_with_id_cartridge",
+      "color": "#808080",
+      "id": "260Ki9PFlUz2d248PeniW"
+    },
+    {
+      "startTableId": "I_aiZ2dzcnSXkCXoIXvVs",
+      "startFieldId": "u2mhYInuD-n6JGkvkxfAL",
+      "endTableId": "MlXo9VocZsmeoLC8ijDwk",
+      "endFieldId": "9Ont3_g81swuC4sRDFu74",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "u2mhYInuD-n6JGkvkxfAL",
+          "endFieldId": "9Ont3_g81swuC4sRDFu74"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "name": "fk_firearm_cartridge_id_cartridge",
+      "color": "#808080",
+      "id": "hs4AKvDZ5r3r6746t6Qmn"
+    },
+    {
+      "startTableId": "wsXI54IrX4BowsBXSYy-J",
+      "startFieldId": "8vu3qJfEo78Xru0ejH-00",
+      "endTableId": "MlXo9VocZsmeoLC8ijDwk",
+      "endFieldId": "9Ont3_g81swuC4sRDFu74",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "8vu3qJfEo78Xru0ejH-00",
+          "endFieldId": "9Ont3_g81swuC4sRDFu74"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "name": "fk_ammunition_cartridge_id_cartridge",
+      "color": "#808080",
+      "id": "rFJdT0K97Yf64RhXc0AHI"
+    }
+  ],
+  "notes": [],
+  "subjectAreas": [],
+  "views": [],
+  "database": "postgresql",
+  "types": [],
+  "enums": [
+    {
+      "id": "hAhMc85Swc7CMngePZZu5",
+      "name": "manufacturer_category",
+      "values": [
+        "firearm",
+        "ammunition",
+        "optic",
+        "suppressor",
+        "magazine",
+        "mount",
+        "trigger",
+        "barrell",
+        "aftermarket",
+        "holster",
+        "reloading",
+        "cleaning",
+        "storage",
+        "accessory"
+      ]
+    },
+    {
+      "id": "-yPyL1cjdFaAEwcoFQRVJ",
+      "name": "cartridge_category",
+      "values": [
+        "centerfire",
+        "rimfire",
+        "shotgun",
+        "other"
+      ]
+    }
+  ],
+  "title": "Firesafe DB"
+}
