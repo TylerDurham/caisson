@@ -31,3 +31,7 @@ migrate *args:
 fresh: down
 	docker compose up -d --wait
 	go run . migrate up
+
+# Regenerate Go code from internal/database/queries with sqlc
+generate:
+	go tool sqlc generate
