@@ -1,3 +1,4 @@
+-- +goose Up
 -- Cartridges that can be safely fired from a chamber made for another cartridge.
 -- Direction matters: chambered_in is the chamber, compatible_with is the round
 -- it also accepts. The reverse is generally NOT safe (e.g. .223 chamber firing 5.56).
@@ -30,3 +31,6 @@ FROM (VALUES
 JOIN cartridge chamber ON chamber.name = pair.chambered_in
 JOIN cartridge round   ON round.name   = pair.compatible_with
 ON CONFLICT DO NOTHING;
+
+-- +goose Down
+DELETE FROM cartridge_compat WHERE created_by_id = 1;

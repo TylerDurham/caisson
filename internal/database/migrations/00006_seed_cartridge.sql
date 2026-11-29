@@ -1,3 +1,4 @@
+-- +goose Up
 -- Common centerfire and rimfire cartridges. Diameters are nominal bullet diameters.
 -- Interchangeable pairs (e.g. .223 Rem / 5.56 NATO) are kept as separate rows
 -- so their relationship can be described in cartridge_compat.
@@ -113,3 +114,6 @@ INSERT INTO cartridge (name, aliases, category, diameter_in, diameter_mm, gauge,
     ('.410 Bore 2-1/2"',    ARRAY['.410 2.5"', '36/65'],                           'shotgun',    0.410, 10.41, 67, 2.500),
     ('.410 Bore 3"',        ARRAY['.410 3"', '36/76'],                             'shotgun',    0.410, 10.41, 67, 3.000)
 ON CONFLICT (name) DO NOTHING;
+
+-- +goose Down
+DELETE FROM cartridge WHERE created_by_id = 1;

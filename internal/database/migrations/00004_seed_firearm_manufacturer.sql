@@ -1,3 +1,4 @@
+-- +goose Up
 INSERT INTO manufacturer (name, category, slug, website_url) VALUES
     ('Aero Precision',            '{firearm}', 'aero-precision',            'https://aeroprecisionusa.com'),
     ('Benelli',                   '{firearm}', 'benelli',                   'https://www.benelliusa.com'),
@@ -36,3 +37,6 @@ INSERT INTO manufacturer (name, category, slug, website_url) VALUES
     ('Wilson Combat',             '{firearm}', 'wilson-combat',             'https://www.wilsoncombat.com'),
     ('Winchester Repeating Arms', '{firearm}', 'winchester',                'https://www.winchesterguns.com')
 ON CONFLICT (name) DO NOTHING;
+
+-- +goose Down
+DELETE FROM manufacturer WHERE created_by_id = 1 AND 'firearm' = ANY(category);

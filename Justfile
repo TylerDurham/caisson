@@ -22,3 +22,12 @@ prune: down
   docker network prune -f
 psql:
 	docker compose exec postgres psql -U $DB_USER -d $DB_NAME
+
+# Run a migration command against the local database: just migrate up|down|reset|status
+migrate *args:
+	go run . migrate {{args}}
+
+# Rebuild the local database from scratch (wipes local data)
+fresh: down
+	docker compose up -d --wait
+	go run . migrate up

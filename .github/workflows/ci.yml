@@ -21,16 +21,35 @@ jobs:
 
   schema:
     runs-on: ubuntu-latest
+    env:
+      DB_HOST: localhost
+      DB_PORT: "5432"
+      DB_NAME: appdb
+      DB_USER: postgres
+      DB_PASSWORD: postgres
     steps:
       - uses: actions/checkout@v4
-      - name: Apply init and seed scripts
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Start Postgres
         run: docker compose up -d --wait
+      - run: go build -o caisson .
+      - name: Apply migrations
+        run: ./caisson migrate up
+      - name: Smoke-check seed data
+        run: |
+          for table in manufacturer cartridge cartridge_compat; do
+            count=$(docker compose exec -T postgres \
+              psql -U "$DB_USER" -d "$DB_NAME" -tAc "SELECT count(*) FROM $table;")
+            echo "$table: $count rows"
+            test "$count" -gt 0
+          done
+      - name: Roll back all migrations
+        run: ./caisson migrate reset
+      - name: Re-apply migrations
+        run: ./caisson migrate up
+      - run: ./caisson migrate status
       - name: Show Postgres logs
         if: always()
         run: docker compose logs postgres
-      - name: Smoke-check seed data
-        run: |
-          docker compose exec -T postgres \
-            psql -U postgres -d appdb -v ON_ERROR_STOP=1 \
-            -c "SELECT count(*) FROM manufacturer;" \
-            -c "SELECT count(*) FROM cartridge;"
