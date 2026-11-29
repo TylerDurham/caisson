@@ -1,6 +1,6 @@
 ROOT_DIR     := `git rev-parse --show-toplevel`
 PROJECT_NAME := file_name(ROOT_DIR)
-SQL_INIT     := ROOT_DIR / "internal/database/sql/init"
+INIT_DB      := ROOT_DIR / "internal/database/scripts/init-db.sh"
 
 set dotenv-load
 
@@ -14,12 +14,11 @@ up:
 env:
   echo "ROOT_DIR: {{ROOT_DIR}}"
   echo "DB_NAME: $DB_NAME"
-  echo "SQL_INIT: {{SQL_INIT}}"
+  echo "INIT_DB: {{INIT_DB}}"
 
-prune: down
-  docker container prune -f
-  docker volume prune -f
-  docker network prune -f
+# Remove caisson's containers, networks and volumes, incl. orphans (wipes local data)
+prune:
+	docker compose down -v --remove-orphans
 
 psql:
 	docker compose exec postgres psql -U $DB_USER -d $DB_NAME
@@ -37,7 +36,6 @@ fresh: down
 generate:
 	go tool sqlc generate
 
-# Run all tests. With .env loaded, database integration tests run against the local
-# database (start it with `just up`). Extra flags pass through: just test -run Cartridge -v
+# Run all tests, incl. DB integration tests against the local database: just test -run X -v
 test *args:
 	go test -race -count=1 ./... {{args}}
