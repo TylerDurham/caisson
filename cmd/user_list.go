@@ -19,7 +19,6 @@ var listCmd = &cobra.Command{
 	Short: "List all users",
 	Long:  `List every user's ID, name, email address and whether they can sign in.`,
 	Run: func(cmd *cobra.Command, args []string) {
-		fmt.Println("user list called")
 
 		ctx := context.Background()
 

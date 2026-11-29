@@ -6,7 +6,6 @@ package cmd
 import (
 	"context"
 	"errors"
-	"fmt"
 	"log"
 
 	"github.com/TylerDurham/caisson/internal/database"
@@ -29,7 +28,6 @@ created any records.
 Example:
   caisson user remove --id 5`,
 	Run: func(cmd *cobra.Command, args []string) {
-		fmt.Println("user remove called")
 
 		ctx := context.Background()
 

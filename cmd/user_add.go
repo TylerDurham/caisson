@@ -30,7 +30,6 @@ password, which is stored only as a bcrypt hash.
 Example:
   caisson user add jane@example.com --name "Jane Doe"`,
 	Run: func(cmd *cobra.Command, args []string) {
-		fmt.Println("user add called")
 		emailAddress := args[0]
 
 		ctx := context.Background()
