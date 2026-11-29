@@ -23,3 +23,7 @@ down:
 # Regenerate Go code from internal/web/views/*.templ
 generate:
 	go tool templ generate
+
+# Regenerate templ Go code on every save until stopped (Ctrl-C)
+watch:
+	go tool templ generate --watch
