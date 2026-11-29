@@ -7,10 +7,15 @@ import (
 	"github.com/spf13/cobra"
 )
 
+// version is set at build time with
+// -ldflags "-X github.com/TylerDurham/caisson/cmd.version=..."
+var version = "dev"
+
 // rootCmd represents the base command when called without any subcommands
 var rootCmd = &cobra.Command{
-	Use:   "caisson",
-	Short: "Self-hosted records for your firearms, ammo, range time, and maintenance",
+	Use:     "caisson",
+	Version: version,
+	Short:   "Self-hosted records for your firearms, ammo, range time, and maintenance",
 	Long: `caisson is the ammo chest for your shooting data.
 
 A self-hosted logbook for shooters: inventory, round counts, and
@@ -18,9 +23,6 @@ maintenance schedules. Every round accounted for.
 
 Your guns, your data, your server. Firearm records that never leave
 your hardware.`,
-	// Uncomment the following line if your bare application
-	// has an action associated with it:
-	// Run: func(cmd *cobra.Command, args []string) { },
 }
 
 // Execute adds all child commands to the root command and sets flags appropriately.
