@@ -19,3 +19,7 @@ up:
 # Stop and remove the app container, leaving Postgres and its data running
 down:
 	docker compose --profile app rm --stop --force caisson
+
+# Regenerate Go code from internal/web/views/*.templ
+generate:
+	go tool templ generate

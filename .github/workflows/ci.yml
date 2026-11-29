@@ -15,6 +15,11 @@ jobs:
           go-version-file: go.mod
       - name: Check sqlc output is up to date
         run: go tool sqlc diff
+      - name: Check templ output is up to date
+        run: |
+          go tool templ generate
+          git status --porcelain
+          test -z "$(git status --porcelain)"
       - name: Check formatting
         run: test -z "$(gofmt -l .)" || (gofmt -l . && exit 1)
       - run: go vet ./...
@@ -39,8 +44,8 @@ jobs:
       - run: go build -o caisson .
       - name: Apply migrations
         run: ./caisson migrate up
-      - name: Run database integration tests
-        run: go test -race -count=1 ./internal/database/... ./internal/server/...
+      - name: Run tests, including database integration tests
+        run: go test -race -count=1 ./...
       - name: Smoke-check seed data
         run: |
           for table in manufacturer cartridge cartridge_compat; do
@@ -78,7 +83,14 @@ jobs:
         run: |
           curl -fsS localhost:8080/healthz
           curl -fsS localhost:8080/readyz
-          count=$(curl -fsS localhost:8080/api/cartridges | jq length)
+          # A fresh install sends visitors to first-run setup.
+          test "$(curl -s -o /dev/null -w '%{redirect_url}' localhost:8080/)" = "http://localhost:8080/setup"
+          test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8080/api/cartridges)" = 401
+          # Create the admin, then use the session cookie for the API.
+          curl -fsS -c cookies.txt -o /dev/null \
+            --data-urlencode name=CI --data-urlencode email=ci@example.com \
+            --data-urlencode password=ci-password localhost:8080/setup
+          count=$(curl -fsS -b cookies.txt localhost:8080/api/cartridges | jq length)
           echo "cartridges: $count"
           test "$count" -gt 0
           docker inspect --format '{{.State.Health.Status}}' "$(docker compose --profile app ps -q caisson)" | grep -qx healthy
