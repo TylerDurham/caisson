@@ -21,17 +21,15 @@ var canLogin bool
 
 // addCmd represents the add command
 var addCmd = &cobra.Command{
-	Use:   "add",
-	Short: "A brief description of your command",
+	Use:   "add <email>",
+	Short: "Add a user",
 	Args:  cobra.ExactArgs(1),
-	Long: `A longer description that spans multiple lines and likely contains examples
-and usage of using your command. For example:
+	Long: `Add a user with the given email address. You are prompted for the
+password, which is stored only as a bcrypt hash.
 
-Cobra is a CLI library for Go that empowers applications.
-This application is a tool to generate the needed files
-to quickly create a Cobra application.`,
+Example:
+  caisson user add jane@example.com --name "Jane Doe"`,
 	Run: func(cmd *cobra.Command, args []string) {
-		fmt.Println("user add called")
 		emailAddress := args[0]
 
 		ctx := context.Background()
@@ -99,8 +97,8 @@ func init() {
 
 	// Here you will define your flags and configuration settings.
 
-	addCmd.Flags().StringVarP(&name, "name", "n", "", "The name of the user.")
-	addCmd.Flags().BoolVarP(&canLogin, "login", "l", true, "")
+	addCmd.Flags().StringVarP(&name, "name", "n", "", "display name (defaults to the email address)")
+	addCmd.Flags().BoolVarP(&canLogin, "login", "l", true, "allow the user to sign in (use --login=false to disable)")
 
 	// Cobra supports Persistent Flags which will work for this command
 	// and all subcommands, e.g.:

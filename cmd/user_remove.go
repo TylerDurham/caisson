@@ -6,7 +6,6 @@ package cmd
 import (
 	"context"
 	"errors"
-	"fmt"
 	"log"
 
 	"github.com/TylerDurham/caisson/internal/database"
@@ -20,15 +19,15 @@ var id int16
 // removeCmd represents the remove command
 var removeCmd = &cobra.Command{
 	Use:   "remove",
-	Short: "A brief description of your command",
-	Long: `A longer description that spans multiple lines and likely contains examples
-and usage of using your command. For example:
+	Short: "Remove a user",
+	Long: `Remove the user with the given ID and print the removed user.
 
-Cobra is a CLI library for Go that empowers applications.
-This application is a tool to generate the needed files
-to quickly create a Cobra application.`,
+The system user (ID 1) can't be removed, and neither can a user who has
+created any records.
+
+Example:
+  caisson user remove --id 5`,
 	Run: func(cmd *cobra.Command, args []string) {
-		fmt.Println("user remove called")
 
 		ctx := context.Background()
 
