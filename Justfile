@@ -20,6 +20,7 @@ prune: down
   docker container prune -f
   docker volume prune -f
   docker network prune -f
+
 psql:
 	docker compose exec postgres psql -U $DB_USER -d $DB_NAME
 
@@ -35,3 +36,8 @@ fresh: down
 # Regenerate Go code from internal/database/queries with sqlc
 generate:
 	go tool sqlc generate
+
+# Run all tests. With .env loaded, database integration tests run against the local
+# database (start it with `just up`). Extra flags pass through: just test -run Cartridge -v
+test *args:
+	go test -race -count=1 ./... {{args}}
