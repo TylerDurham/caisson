@@ -6,6 +6,7 @@ package cmd
 import (
 	"fmt"
 
+	"github.com/TylerDurham/caisson/internal/database/store"
 	"github.com/spf13/cobra"
 )
 
@@ -22,6 +23,10 @@ to quickly create a Cobra application.`,
 	Run: func(cmd *cobra.Command, args []string) {
 		fmt.Println("user called")
 	},
+}
+
+func PrintUser(user store.AppUser) {
+
 }
 
 func init() {
