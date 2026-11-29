@@ -8,9 +8,9 @@ up:
 	docker compose up -d
 	docker compose ps
 
-# Stop Postgres and delete its data volume (wipes local data)
+# Stop everything (Postgres and the app container) and delete the data volume (wipes local data)
 down:
-	docker compose down -v
+	docker compose --profile '*' down -v
 
 # Rebuild the database from scratch and apply all migrations (wipes local data)
 fresh: down
@@ -19,7 +19,7 @@ fresh: down
 
 # Remove caisson's containers, networks and volumes, incl. orphans (wipes local data)
 prune:
-	docker compose down -v --remove-orphans
+	docker compose --profile '*' down -v --remove-orphans
 
 # Open a psql shell on the local database
 psql:

@@ -15,3 +15,7 @@ image:
 docker:
 	CAISSON_VERSION=$(git describe --tags --always --dirty) docker compose --profile app up -d --build --wait
 	docker compose --profile app ps
+
+# Stop and remove the app container, leaving Postgres and its data running
+stop:
+	docker compose --profile app rm --stop --force caisson
