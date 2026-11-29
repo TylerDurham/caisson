@@ -1,4 +1,4 @@
-module github.com/TylerDurham/firesafe
+module github.com/TylerDurham/caisson
 
 go 1.27.4
 
