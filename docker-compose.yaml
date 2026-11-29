@@ -16,5 +16,28 @@ services:
       timeout: 5s
       retries: 5
 
+  # The caisson app. Not started by `docker compose up` (dev runs Postgres
+  # only); start it with `just app` or `docker compose --profile app up`.
+  caisson:
+    profiles: [app]
+    image: caisson:local
+    build:
+      context: .
+      args:
+        VERSION: ${CAISSON_VERSION:-dev}
+    restart: unless-stopped
+    environment:
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_NAME: ${DB_NAME:-appdb}
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      CAISSON_DEBUG: ${CAISSON_DEBUG:-false}
+    ports:
+      - "${CAISSON_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
 volumes:
   pgdata:

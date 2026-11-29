@@ -1,0 +1,18 @@
+# Keep secrets and local state out of the build context (and the image).
+.env
+.env.*
+!sample.env
+
+.git
+.github
+.vscode
+.idea
+media
+bin
+dist
+*.test
+*.out
+coverage.*
+Dockerfile
+.dockerignore
+docker-compose.yaml
