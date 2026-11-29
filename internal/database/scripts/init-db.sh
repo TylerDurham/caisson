@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Runs once, on first start with an empty data volume (docker-entrypoint-initdb.d).
+# Postgres setup, not a goose migration: creates the app role and schema, which needs
+# superuser rights. Runs once, on first start with an empty data volume (docker-entrypoint-initdb.d).
 # Reads credentials from the container environment so no secrets live on disk.
 set -euo pipefail
 
