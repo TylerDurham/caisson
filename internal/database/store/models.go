@@ -181,11 +181,14 @@ type Ammunition struct {
 }
 
 type AppUser struct {
-	ID           int16  `json:"id"`
-	Name         string `json:"name"`
-	EmailAddress string `json:"email_address"`
-	PasswordHash string `json:"password_hash"`
-	CanLogin     bool   `json:"can_login"`
+	ID           int16              `json:"id"`
+	Name         string             `json:"name"`
+	EmailAddress string             `json:"email_address"`
+	PasswordHash string             `json:"password_hash"`
+	CanLogin     bool               `json:"can_login"`
+	IsAdmin      bool               `json:"is_admin"`
+	CreatedOn    time.Time          `json:"created_on"`
+	LastLoginOn  pgtype.Timestamptz `json:"last_login_on"`
 }
 
 type Cartridge struct {
@@ -239,4 +242,13 @@ type Manufacturer struct {
 	ModifiedOn   time.Time              `json:"modified_on"`
 	CreatedByID  int16                  `json:"created_by_id"`
 	ModifiedByID int16                  `json:"modified_by_id"`
+}
+
+type Session struct {
+	TokenHash  []byte      `json:"token_hash"`
+	UserID     int16       `json:"user_id"`
+	CreatedOn  time.Time   `json:"created_on"`
+	LastSeenOn time.Time   `json:"last_seen_on"`
+	ExpiresOn  time.Time   `json:"expires_on"`
+	UserAgent  pgtype.Text `json:"user_agent"`
 }

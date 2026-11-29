@@ -10,9 +10,9 @@ import (
 )
 
 const deleteUser = `-- name: DeleteUser :one
-DELETE FROM app_user 
+DELETE FROM app_user
 WHERE id = $1 and id > 1
-RETURNING id, name, email_address, can_login
+RETURNING id, name, email_address, can_login, is_admin
 `
 
 type DeleteUserRow struct {
@@ -20,6 +20,7 @@ type DeleteUserRow struct {
 	Name         string `json:"name"`
 	EmailAddress string `json:"email_address"`
 	CanLogin     bool   `json:"can_login"`
+	IsAdmin      bool   `json:"is_admin"`
 }
 
 func (q *Queries) DeleteUser(ctx context.Context, id int16) (DeleteUserRow, error) {
@@ -30,12 +31,13 @@ func (q *Queries) DeleteUser(ctx context.Context, id int16) (DeleteUserRow, erro
 		&i.Name,
 		&i.EmailAddress,
 		&i.CanLogin,
+		&i.IsAdmin,
 	)
 	return i, err
 }
 
 const getUser = `-- name: GetUser :one
-select id, name, email_address, can_login from app_user
+SELECT id, name, email_address, can_login, is_admin FROM app_user
 WHERE id = $1
 `
 
@@ -44,6 +46,7 @@ type GetUserRow struct {
 	Name         string `json:"name"`
 	EmailAddress string `json:"email_address"`
 	CanLogin     bool   `json:"can_login"`
+	IsAdmin      bool   `json:"is_admin"`
 }
 
 func (q *Queries) GetUser(ctx context.Context, id int16) (GetUserRow, error) {
@@ -54,20 +57,22 @@ func (q *Queries) GetUser(ctx context.Context, id int16) (GetUserRow, error) {
 		&i.Name,
 		&i.EmailAddress,
 		&i.CanLogin,
+		&i.IsAdmin,
 	)
 	return i, err
 }
 
 const insertUser = `-- name: InsertUser :one
-INSERT INTO app_user (name, email_address, can_login, password_hash) VALUES
-($1, $2, $3, $4)
-RETURNING id, name, email_address, can_login
+INSERT INTO app_user (name, email_address, can_login, is_admin, password_hash) VALUES
+($1, $2, $3, $4, $5)
+RETURNING id, name, email_address, can_login, is_admin
 `
 
 type InsertUserParams struct {
 	Name         string `json:"name"`
 	EmailAddress string `json:"email_address"`
 	CanLogin     bool   `json:"can_login"`
+	IsAdmin      bool   `json:"is_admin"`
 	PasswordHash string `json:"password_hash"`
 }
 
@@ -76,6 +81,7 @@ type InsertUserRow struct {
 	Name         string `json:"name"`
 	EmailAddress string `json:"email_address"`
 	CanLogin     bool   `json:"can_login"`
+	IsAdmin      bool   `json:"is_admin"`
 }
 
 func (q *Queries) InsertUser(ctx context.Context, arg InsertUserParams) (InsertUserRow, error) {
@@ -83,6 +89,7 @@ func (q *Queries) InsertUser(ctx context.Context, arg InsertUserParams) (InsertU
 		arg.Name,
 		arg.EmailAddress,
 		arg.CanLogin,
+		arg.IsAdmin,
 		arg.PasswordHash,
 	)
 	var i InsertUserRow
@@ -91,12 +98,13 @@ func (q *Queries) InsertUser(ctx context.Context, arg InsertUserParams) (InsertU
 		&i.Name,
 		&i.EmailAddress,
 		&i.CanLogin,
+		&i.IsAdmin,
 	)
 	return i, err
 }
 
 const listUsers = `-- name: ListUsers :many
-select id, name, email_address, can_login from app_user
+SELECT id, name, email_address, can_login, is_admin FROM app_user
 ORDER BY id
 `
 
@@ -105,6 +113,7 @@ type ListUsersRow struct {
 	Name         string `json:"name"`
 	EmailAddress string `json:"email_address"`
 	CanLogin     bool   `json:"can_login"`
+	IsAdmin      bool   `json:"is_admin"`
 }
 
 func (q *Queries) ListUsers(ctx context.Context) ([]ListUsersRow, error) {
@@ -121,6 +130,7 @@ func (q *Queries) ListUsers(ctx context.Context) ([]ListUsersRow, error) {
 			&i.Name,
 			&i.EmailAddress,
 			&i.CanLogin,
+			&i.IsAdmin,
 		); err != nil {
 			return nil, err
 		}
