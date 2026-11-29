@@ -1,0 +1,43 @@
+package views
+
+import (
+	"github.com/TylerDurham/caisson/internal/auth"
+	"github.com/TylerDurham/caisson/internal/web"
+)
+
+// Layout wraps every page. user is nil on signed-out pages.
+templ Layout(title string, user *auth.User) {
+	<!DOCTYPE html>
+	<html lang="en">
+		<head>
+			<meta charset="utf-8"/>
+			<meta name="viewport" content="width=device-width, initial-scale=1"/>
+			<link rel="icon" href={ web.Asset("favicon.svg") } type="image/svg+xml" sizes="any"/>
+			<title>{ title } · caisson</title>
+			<link rel="stylesheet" href={ web.Asset("app.css") }/>
+			<script src={ web.Asset("htmx.min.js") } defer></script>
+		</head>
+		<body>
+			<header>
+				<a class="brand" href="/">
+					<img alt="Caisson logo" class="logo crop" src={ web.Asset("caisson-logo.png") }/>
+				</a>
+				if user != nil {
+					<form method="post" action="/logout">
+						<span>{ user.Name }</span>
+						<button type="submit" class="link">Sign out</button>
+					</form>
+				}
+			</header>
+			<main>
+				{ children... }
+			</main>
+		</body>
+	</html>
+}
+
+templ errorMessage(msg string) {
+	if msg != "" {
+		<p class="error" role="alert">{ msg }</p>
+	}
+}
