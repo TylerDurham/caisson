@@ -1,6 +1,4 @@
-/*
-Copyright © 2026 Tyler Durham
-*/
+// Package cmd
 package cmd
 
 import (
