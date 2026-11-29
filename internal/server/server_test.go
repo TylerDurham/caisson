@@ -253,4 +253,8 @@ func TestStaticAssets(t *testing.T) {
 			}
 		}
 	}
+	// Pages link to the versioned URLs.
+	if body := get(t, h, "/", fakeToken).Body.String(); !strings.Contains(body, web.Asset("app.css")) {
+		t.Error("page doesn't link to the versioned app.css")
+	}
 }
