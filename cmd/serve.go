@@ -15,6 +15,7 @@ import (
 	"github.com/spf13/cobra"
 	"golang.org/x/term"
 
+	"github.com/TylerDurham/caisson/internal/auth"
 	"github.com/TylerDurham/caisson/internal/database"
 	"github.com/TylerDurham/caisson/internal/database/store"
 	"github.com/TylerDurham/caisson/internal/server"
@@ -63,9 +64,12 @@ DB_PASSWORD and DB_SSLMODE.`,
 		}
 		defer pool.Close()
 
+		authSvc := auth.NewService(pool)
+		go pruneSessions(ctx, authSvc, log)
+
 		srv := &http.Server{
 			Addr:              fServeAddr,
-			Handler:           server.New(pool, store.New(pool), log).Handler(),
+			Handler:           server.New(pool, store.New(pool), authSvc, log).Handler(),
 			ReadHeaderTimeout: 5 * time.Second,
 			ReadTimeout:       30 * time.Second,
 			WriteTimeout:      30 * time.Second,
@@ -96,6 +100,25 @@ DB_PASSWORD and DB_SSLMODE.`,
 		log.Info("stopped")
 		return nil
 	},
+}
+
+// pruneSessions deletes expired sessions at startup and then hourly, until
+// ctx is cancelled.
+func pruneSessions(ctx context.Context, a *auth.Service, log *slog.Logger) {
+	ticker := time.NewTicker(time.Hour)
+	defer ticker.Stop()
+	for {
+		if n, err := a.PruneExpired(ctx); err != nil && ctx.Err() == nil {
+			log.Warn("pruning expired sessions failed", "err", err)
+		} else if n > 0 {
+			log.Info("pruned expired sessions", "count", n)
+		}
+		select {
+		case <-ctx.Done():
+			return
+		case <-ticker.C:
+		}
+	}
 }
 
 // migrateUp applies pending migrations using a short-lived database/sql

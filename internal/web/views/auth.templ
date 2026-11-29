@@ -1,0 +1,67 @@
+package views
+
+import (
+	"strconv"
+
+	"github.com/TylerDurham/caisson/internal/auth"
+)
+
+// LoginForm holds what the login page shows, including after a failed attempt.
+type LoginForm struct {
+	Email string
+	Next  string
+	Error string
+}
+
+templ LoginPage(f LoginForm) {
+	@Layout("Sign in", nil) {
+		<div class="card">
+			<h1>Sign in</h1>
+			@errorMessage(f.Error)
+			<form class="stack" method="post" action="/login">
+				if f.Next != "" {
+					<input type="hidden" name="next" value={ f.Next }/>
+				}
+				<label for="email">Email address</label>
+				<input id="email" name="email" type="email" autocomplete="username" required autofocus?={ f.Email == "" } value={ f.Email }/>
+				<label for="password">Password</label>
+				<input id="password" name="password" type="password" autocomplete="current-password" required autofocus?={ f.Email != "" }/>
+				<button type="submit">Sign in</button>
+			</form>
+		</div>
+	}
+}
+
+// SetupForm holds what the first-run setup page shows.
+type SetupForm struct {
+	Name  string
+	Email string
+	Error string
+}
+
+templ SetupPage(f SetupForm) {
+	@Layout("Set up caisson", nil) {
+		<div class="card">
+			<h1>Welcome to caisson</h1>
+			<p class="lead">Create the first account. It will be the administrator.</p>
+			@errorMessage(f.Error)
+			<form class="stack" method="post" action="/setup">
+				<label for="name">Your name</label>
+				<input id="name" name="name" type="text" autocomplete="name" required autofocus value={ f.Name }/>
+				<label for="email">Email address</label>
+				<input id="email" name="email" type="email" autocomplete="username" required value={ f.Email }/>
+				<label for="password">Password</label>
+				<input id="password" name="password" type="password" autocomplete="new-password" required minlength={ strconv.Itoa(auth.MinPasswordLength) }/>
+				<p class="hint">At least { strconv.Itoa(auth.MinPasswordLength) } characters.</p>
+				<button type="submit">Create account</button>
+			</form>
+		</div>
+	}
+}
+
+templ HomePage(user auth.User) {
+	@Layout("Home", &user) {
+		<h1>Welcome, { user.Name }</h1>
+		<p>You're signed in. Your firearms, ammunition and range records will live here.</p>
+	}
+}
