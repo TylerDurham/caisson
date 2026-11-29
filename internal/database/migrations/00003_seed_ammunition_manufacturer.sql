@@ -1,3 +1,4 @@
+-- +goose Up
 INSERT INTO manufacturer (name, category, slug, website_url) VALUES
     ('Aguila',                  '{ammunition}', 'aguila',                  'https://www.aguilaammo.com'),
     ('Ammo Inc',                '{ammunition}', 'ammo-inc',                'https://ammoinc.com'),
@@ -25,3 +26,6 @@ INSERT INTO manufacturer (name, category, slug, website_url) VALUES
     ('Winchester',              '{ammunition}', 'winchester-ammunition',   'https://www.winchester.com'),
     ('Wolf',                    '{ammunition}', 'wolf',                    'https://www.wolfammo.com')
 ON CONFLICT DO NOTHING;
+
+-- +goose Down
+DELETE FROM manufacturer WHERE created_by_id = 1 AND category = '{ammunition}';

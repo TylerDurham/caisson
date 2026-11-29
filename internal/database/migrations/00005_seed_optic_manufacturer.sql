@@ -1,3 +1,4 @@
+-- +goose Up
 INSERT INTO manufacturer (name, category, slug, website_url) VALUES
     ('Aimpoint',                  '{optic}', 'aimpoint',                  'https://aimpoint.us'),
     ('Arken Optics',              '{optic}', 'arken',                     'https://arkenoptics.com'),
@@ -28,3 +29,6 @@ INSERT INTO manufacturer (name, category, slug, website_url) VALUES
     ('Zeiss',                     '{optic}', 'zeiss',                     'https://www.zeiss.com'),
     ('Zero Compromise Optic',     '{optic}', 'zero-compromise-optic',     'https://zcoptic.com')
 ON CONFLICT DO NOTHING;
+
+-- +goose Down
+DELETE FROM manufacturer WHERE created_by_id = 1 AND category = '{optic}';
