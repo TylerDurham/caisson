@@ -12,16 +12,16 @@ templ Layout(title string, user *auth.User) {
 		<head>
 			<meta charset="utf-8"/>
 			<meta name="viewport" content="width=device-width, initial-scale=1"/>
-			<link rel="icon" href={ web.Asset("favicon.ico") } sizes="any"/>
+			<link rel="icon" href={ web.Asset("favicon.svg") } type="image/svg+xml" sizes="any"/>
 			<title>{ title } · caisson</title>
 			<link rel="stylesheet" href={ web.Asset("app.css") }/>
 			<script src={ web.Asset("htmx.min.js") } defer></script>
 		</head>
 		<body>
 			<header>
-				<img class="crop" src={ web.Asset("caisson-logo.png") }/>
-				<hr/>
-				<a class="brand" href="/">caisson</a>
+				<a class="brand" href="/">
+					<img alt="Caisson logo" class="logo crop" src={ web.Asset("caisson-logo.png") }/>
+				</a>
 				if user != nil {
 					<form method="post" action="/logout">
 						<span>{ user.Name }</span>

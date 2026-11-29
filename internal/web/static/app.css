@@ -133,7 +133,7 @@ button.link {
   margin: 1rem 0 0;
 }
 
-.crop {
+img.logo.crop {
   width: 500px;
   height: 150px;
   object-fit: cover;
