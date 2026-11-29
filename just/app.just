@@ -26,5 +26,7 @@ generate:
 
 # Live reload: regenerate templates, restart the server on changes, and reload
 # the browser. Open http://localhost:7331 (not :8080). Stop `app serve` first.
+# Static files are embedded in the binary, so changes to them restart it too.
 watch:
-	go tool templ generate --watch --proxy="http://localhost:8080" --cmd="go run . serve" --open-browser=false
+	go tool templ generate --watch --proxy="http://localhost:8080" --cmd="go run . serve" --open-browser=false \
+		--watch-pattern='(.+\.go$)|(.+\.templ$)|(.+_templ\.txt$)|(internal/web/static/.+)'

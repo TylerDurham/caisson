@@ -13,6 +13,7 @@ import (
 	"testing"
 
 	"github.com/TylerDurham/caisson/internal/auth"
+	"github.com/TylerDurham/caisson/internal/web"
 )
 
 type fakePinger struct{ err error }
@@ -236,9 +237,20 @@ func TestSafeNext(t *testing.T) {
 
 func TestStaticAssets(t *testing.T) {
 	h := newTestServer(fakePinger{}, &fakeAuth{})
-	for _, p := range []string{"/static/htmx.min.js", "/static/app.css"} {
-		if rec := get(t, h, p, ""); rec.Code != http.StatusOK || rec.Body.Len() == 0 {
-			t.Errorf("GET %s status = %d, %d bytes", p, rec.Code, rec.Body.Len())
+	for _, name := range []string{"htmx.min.js", "app.css"} {
+		// Versioned URLs (what pages link to) are cached for good.
+		rec := get(t, h, web.Asset(name), "")
+		if rec.Code != http.StatusOK || rec.Body.Len() == 0 {
+			t.Fatalf("GET %s status = %d, %d bytes", web.Asset(name), rec.Code, rec.Body.Len())
+		}
+		if cc := rec.Header().Get("Cache-Control"); !strings.Contains(cc, "immutable") {
+			t.Errorf("%s Cache-Control = %q, want immutable", web.Asset(name), cc)
+		}
+		// Unversioned or outdated URLs must be revalidated.
+		for _, u := range []string{"/static/" + name, "/static/" + name + "?v=old"} {
+			if cc := get(t, h, u, "").Header().Get("Cache-Control"); cc != "no-cache" {
+				t.Errorf("%s Cache-Control = %q, want no-cache", u, cc)
+			}
 		}
 	}
 }
