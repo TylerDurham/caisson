@@ -24,6 +24,7 @@ down:
 generate:
 	go tool templ generate
 
-# Regenerate templ Go code on every save until stopped (Ctrl-C)
+# Live reload: regenerate templates, restart the server on changes, and reload
+# the browser. Open http://localhost:7331 (not :8080). Stop `app serve` first.
 watch:
-	go tool templ generate --watch
+	go tool templ generate --watch --proxy="http://localhost:8080" --cmd="go run . serve" --open-browser=false
