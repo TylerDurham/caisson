@@ -39,3 +39,7 @@ generate:
 # Run all tests, incl. DB integration tests against the local database: just test -run X -v
 test *args:
 	go test -race -count=1 ./... {{args}}
+
+# Format all Go code in place and list the files that changed
+fmt:
+	gofmt -l -w .
