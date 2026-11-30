@@ -63,5 +63,9 @@ templ HomePage(user auth.User) {
 	@Layout("Home", &user) {
 		<h1>Welcome, { user.Name }</h1>
 		<p>You're signed in. Your firearms, ammunition and range records will live here.</p>
+
+    <ul>
+    <li><a href="/manufacturers">manufacturers</a></li>
+    </ul>
 	}
 }

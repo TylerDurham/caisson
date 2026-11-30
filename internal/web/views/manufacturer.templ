@@ -1,0 +1,43 @@
+package views
+
+import "github.com/TylerDurham/caisson/internal/database/store"
+import "fmt"
+import "github.com/TylerDurham/caisson/internal/auth"
+
+templ ManufacturerForm() {
+	<h3>ManufacturerForm</h3>
+}
+
+templ MFGPage(info MFGsPageModel) {
+	@Layout(fmt.Sprintf("manufacturer: %s", info.Record.Name), &info.User) {
+		<h3>{ info.Record.Name }</h3>
+	}
+}
+
+type MFGsPageModel struct {
+	User   auth.User
+	Table  []store.Manufacturer
+	Record store.Manufacturer
+}
+
+templ MFGsPage(info MFGsPageModel) {
+	@Layout("manufacturers", &info.User) {
+		if len(info.Table) > 0 {
+			<table>
+				for _, m := range info.Table {
+					<tr>
+						<td>
+							{ m.Name }
+						</td>
+						<td></td>
+						<td>
+							<a href={ fmt.Sprintf("/manufacturers/%s", m.Slug) }>view</a>
+						</td>
+					</tr>
+				}
+			</table>
+		} else {
+			No manufacturers. Add one.
+		}
+	}
+}
