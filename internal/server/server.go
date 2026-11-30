@@ -65,6 +65,8 @@ func (s *Server) Handler() http.Handler {
 	mux.Handle("GET /login", s.withUser(http.HandlerFunc(s.handleLoginForm)))
 	mux.Handle("POST /login", http.HandlerFunc(s.handleLogin))
 	mux.Handle("POST /logout", http.HandlerFunc(s.handleLogout))
+	mux.Handle("GET /manufacturers", s.withUser(http.HandlerFunc(s.handleManufacturersPage)))
+	mux.Handle("GET /manufacturers/{slug}", s.withUser(http.HandlerFunc(s.handleManufacturerPage)))
 
 	// Signed-in pages and API.
 	mux.Handle("GET /{$}", s.withUser(s.requirePageUser(http.HandlerFunc(s.handleHome))))
